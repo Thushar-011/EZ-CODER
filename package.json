@@ -1,0 +1,103 @@
+{
+  "name": "ez-coder-unified",
+  "displayName": "EZCoder - Unified (Code + Roadmap)",
+  "version": "1.0.0",
+  "description": "An all-in-one AI assistant for coding with integrated roadmap generator",
+  "publisher": "unified",
+  "engines": {
+    "vscode": "^1.103.0"
+  },
+  "activationEvents": [
+    "onView:ez-coder.chatView",
+    "onCommand:ez-coder.start",
+    "onCommand:ez-coder.completeCode",
+    "onCommand:ez-coder.clearChat",
+    "onCommand:unified.openRoadmap",
+    "onCommand:unified.openCodeViz",
+    "onCommand:unified.visualize"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "ez-coder.start",
+        "title": "EZCoder: Open Chat"
+      },
+      {
+        "command": "ez-coder.completeCode",
+        "title": "EZCoder: Complete My Code"
+      },
+      {
+        "command": "ez-coder.clearChat",
+        "title": "EZCoder: Clear Chat"
+      },
+      {
+        "command": "unified.openRoadmap",
+        "title": "Open Roadmap Generator"
+      }
+      ,
+      {
+        "command": "unified.openCodeViz",
+        "title": "Open CodeViz"
+      }
+      ,
+      {
+        "command": "unified.visualize",
+        "title": "Visualize"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "unified.visualize",
+          "when": "true",
+          "group": ""
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "ez-coder",
+          "title": "EZCoder",
+          "icon": "resources/ez-coder.svg"
+        }
+      ]
+    },
+    "views": {
+      "ez-coder": [
+        {
+          "id": "ez-coder.chatView",
+          "name": "AI Chat",
+          "type": "webview"
+        }
+        ,
+        {
+          "id": "unified.codevizView",
+          "name": "CodeViz",
+          "type": "webview"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "EZCoder",
+      "properties": {
+        "ezcoder.apiBase": {
+          "type": "string",
+          "default": "",
+          "description": "Base URL for the EZCoder API (e.g., http://localhost:5178/generate)"
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "dotenv": "^17.2.2",
+    "node-fetch": "^2.7.0",
+    "puppeteer-core": "^24.32.0",
+    "acorn": "^8.8.2"
+  },
+  "devDependencies": {
+    "@types/node": "22.x",
+    "@types/vscode": "^1.103.0"
+  }
+}

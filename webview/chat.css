@@ -1,0 +1,190 @@
+:root {
+    --vscode-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+body {
+    padding: 0;
+    margin: 0;
+    font-family: var(--vscode-font-family);
+    color: var(--vscode-foreground);
+    background-color: var(--vscode-editor-background);
+}
+
+/* Top header to match VS Code side panel style */
+.ez-header{display:flex;align-items:center;justify-content:space-between;padding:6px 12px;background:var(--vscode-sideBar-background,#1e1e1e);border-bottom:1px solid rgba(255,255,255,0.03);position:sticky;top:0;z-index:30}
+.ez-left{display:flex;align-items:center;gap:8px}
+.ez-btn{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:6px;border:0;cursor:pointer;font-weight:600}
+.ez-btn svg{opacity:.95}
+.ez-btn-primary{background:linear-gradient(180deg,#007acc,#006bb3);color:#fff;box-shadow:0 2px 6px rgba(0,0,0,0.25)}
+.ez-btn-primary:hover{filter:brightness(1.05)}
+.ez-right{font-weight:700;color:var(--vscode-sideBar-foreground,#d4d4d4)}
+
+/* iframe overlay fallback when VS Code API absent */
+.rg-iframe-overlay{position:fixed;inset:32px;border-radius:8px;box-shadow:0 12px 36px rgba(0,0,0,0.6);z-index:9999;background:#0b1220}
+.rg-iframe-overlay iframe{width:100%;height:100%;border-radius:8px;border:0}
+.rg-iframe-close{position:absolute;right:8px;top:8px;z-index:10010;padding:6px 8px;border-radius:6px;background:rgba(255,255,255,0.06);color:#fff;cursor:pointer}
+
+.chat-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    padding: 1rem;
+}
+
+.messages {
+    flex-grow: 1;
+    overflow-y: auto;
+    margin-bottom: 1rem;
+    padding: 1rem;
+    background-color: var(--vscode-editor-background);
+}
+
+.message {
+    margin-bottom: 1rem;
+    padding: 0.5rem;
+    border-radius: 4px;
+    position: relative;
+}
+
+.user-message {
+    background-color: var(--vscode-editor-selectionBackground);
+    margin-left: 2rem;
+}
+
+.ai-message {
+    background-color: var(--vscode-editor-inactiveSelectionBackground);
+    margin-right: 2rem;
+}
+
+.thinking {
+    background-color: var(--vscode-editor-inactiveSelectionBackground);
+    margin-right: 2rem;
+    font-style: italic;
+    transition: opacity 0.5s;
+}
+
+.input-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.button-container {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: flex-end;
+}
+
+textarea {
+    flex-grow: 1;
+    padding: 0.5rem;
+    border: 1px solid var(--vscode-input-border);
+    background-color: var(--vscode-input-background);
+    color: var(--vscode-input-foreground);
+    resize: none;
+    border-radius: 4px;
+}
+
+#sendButton, #clearButton {
+    padding: 0.5rem 1rem;
+    background-color: var(--vscode-button-background);
+    color: var(--vscode-button-foreground);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#sendButton:hover, #clearButton:hover {
+    background-color: var(--vscode-button-hoverBackground);
+}
+
+.action-btn, .lang-btn {
+    padding: 0.5rem 1rem;
+    background-color: var(--vscode-button-background);
+    color: var(--vscode-button-foreground);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin: 0.25rem;
+    font-size: 0.9em;
+    transition: background-color 0.2s;
+}
+
+.action-btn:hover, .lang-btn:hover {
+    background-color: var(--vscode-button-hoverBackground);
+}
+
+/* legacy roadmap button removed; no dedicated styles */
+
+.lang-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    padding: 0.5rem;
+    background-color: var(--vscode-editor-inactiveSelectionBackground);
+    border-radius: 4px;
+}
+
+.explanation-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    padding: 0.5rem;
+    border-top: 1px solid var(--vscode-input-border);
+}
+
+pre {
+    background-color: var(--vscode-textCodeBlock-background);
+    padding: 1rem;
+    border-radius: 4px;
+    overflow-x: auto;
+    margin-top: 1rem;
+    border: 1px solid var(--vscode-input-border);
+}
+
+code {
+    font-family: var(--vscode-editor-font-family);
+    white-space: pre-wrap;
+    background-color: var(--vscode-textCodeBlock-background);
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+}
+
+.explanation {
+    line-height: 1.5;
+    margin-bottom: 1rem;
+}
+
+.message.ai-message .explanation {
+    padding: 0.5rem;
+    background-color: var(--vscode-editor-background);
+    border-radius: 4px;
+}
+
+.persistent-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    padding: 0.5rem;
+    background-color: var(--vscode-editor-inactiveSelectionBackground);
+    border-radius: 4px;
+    justify-content: center;
+}
+
+.copy-btn {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    padding: 0.25rem 0.5rem;
+    background-color: var(--vscode-button-background);
+    color: var(--vscode-button-foreground);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.copy-btn:hover {
+    background-color: var(--vscode-button-hoverBackground);
+}
